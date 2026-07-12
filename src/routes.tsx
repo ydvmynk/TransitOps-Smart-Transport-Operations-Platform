@@ -9,9 +9,8 @@ import { Trips } from './pages/Trips';
 import { Maintenance } from './pages/Maintenance';
 import { FuelExpenses } from './pages/FuelExpenses';
 import { Reports } from './pages/Reports';
-import { 
-  Settings 
-} from './pages/Placeholders';
+import { Notifications } from './pages/Notifications';
+import { Settings } from './pages/Settings';
 
 export const router = createBrowserRouter([
   {
@@ -34,6 +33,7 @@ export const router = createBrowserRouter([
       { path: 'fuel', element: <FuelExpenses /> },
       { path: 'expenses', element: <FuelExpenses /> },
       { path: 'reports', element: <Reports /> },
+      { path: 'notifications', element: <Notifications /> },
       { path: 'settings', element: <Settings /> },
     ],
   },

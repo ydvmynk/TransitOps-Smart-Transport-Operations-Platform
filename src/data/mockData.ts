@@ -228,3 +228,13 @@ export const vehicleROI = [
   { id: 'V-004', purchaseCost: 135000, currentValue: 90000, revenueGenerated: 250000, maintenanceCost: 18000 },
   { id: 'V-005', purchaseCost: 45000, currentValue: 32000, revenueGenerated: 110000, maintenanceCost: 4000 },
 ];
+
+export const notificationCenterData = [
+  { id: 'NOT-01', title: 'License Expiring Soon', description: 'Driver 2 (CDL-893022) medical card expires in 3 days.', priority: 'warning', type: 'driver', time: '10 mins ago', read: false },
+  { id: 'NOT-02', title: 'Critical Maintenance Required', description: 'V-003 brake pads are at critical wear level (15%). Immediate service needed.', priority: 'critical', type: 'vehicle', time: '1 hour ago', read: false },
+  { id: 'NOT-03', title: 'Trip Delayed', description: 'TRP-8491 is delayed by 45 minutes due to heavy traffic on I-70.', priority: 'warning', type: 'trip', time: '2 hours ago', read: true },
+  { id: 'NOT-04', title: 'Fuel Anomaly Detected', description: 'V-002 reported a 15% drop in fuel efficiency over the last 100 miles.', priority: 'critical', type: 'fuel', time: '3 hours ago', read: true },
+  { id: 'NOT-05', title: 'Driver Unavailable', description: 'Driver 4 status changed to Suspended pending document verification.', priority: 'info', type: 'driver', time: '5 hours ago', read: true },
+  { id: 'NOT-06', title: 'New Trip Assigned', description: 'TRP-8493 has been drafted and is pending driver assignment.', priority: 'success', type: 'trip', time: '1 day ago', read: true },
+  { id: 'NOT-07', title: 'Maintenance Completed', description: 'V-005 oil change completed. Vehicle is back in active rotation.', priority: 'success', type: 'vehicle', time: '1 day ago', read: true },
+];

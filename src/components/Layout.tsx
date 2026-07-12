@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   Truck,
@@ -61,14 +61,14 @@ export function Layout() {
         </button>
 
         <div className="h-16 flex items-center justify-center px-4 border-b border-slate-800/80">
-          <div className="flex items-center gap-3 text-white overflow-hidden w-full px-2">
+          <Link to="/" className="flex items-center gap-3 text-white overflow-hidden w-full px-2 hover:opacity-90 transition-opacity">
             <div className="w-8 h-8 min-w-[2rem] bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/50">
               <Truck size={18} className="text-white" />
             </div>
             {sidebarOpen && (
               <span className="font-semibold text-lg tracking-tight whitespace-nowrap animate-in fade-in duration-300">TransitOps</span>
             )}
-          </div>
+          </Link>
         </div>
 
         <nav className="flex-1 overflow-y-auto overflow-x-hidden py-6 px-3 space-y-1">
@@ -103,7 +103,7 @@ export function Layout() {
         <div className="p-4 border-t border-slate-800/80">
           <div className={cn("flex items-center gap-3 rounded-xl transition-colors", sidebarOpen ? "px-3 py-2 hover:bg-slate-800/50 cursor-pointer" : "justify-center")}>
             <div className="w-9 h-9 min-w-[2.25rem] rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-sm font-medium text-white shadow-sm ring-2 ring-slate-800">
-              JD
+              DP
             </div>
             {sidebarOpen && (
               <div className="flex flex-col overflow-hidden whitespace-nowrap animate-in fade-in duration-300">
@@ -138,10 +138,10 @@ export function Layout() {
             </div>
           </div>
           <div className="flex items-center gap-5">
-            <button className="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
+            <Link to="/app/notifications" className="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
               <Bell size={20} />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-            </button>
+            </Link>
             <div className="h-6 w-px bg-slate-200"></div>
             <button className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
               Help & Support
