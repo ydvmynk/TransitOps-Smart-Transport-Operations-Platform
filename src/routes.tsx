@@ -4,12 +4,12 @@ import { Login } from './pages/Login';
 import { Landing } from './pages/Landing';
 import { Dashboard } from './pages/Dashboard';
 import { Vehicles } from './pages/Vehicles';
+import { Drivers } from './pages/Drivers';
+import { Trips } from './pages/Trips';
+import { Maintenance } from './pages/Maintenance';
+import { FuelExpenses } from './pages/FuelExpenses';
+import { Reports } from './pages/Reports';
 import { 
-  Drivers, 
-  Trips, 
-  Maintenance, 
-  FuelExpenses, 
-  Reports, 
   Settings 
 } from './pages/Placeholders';
 
