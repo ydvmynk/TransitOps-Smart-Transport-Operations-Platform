@@ -142,7 +142,7 @@ export function Trips() {
               <div className="flex items-center justify-between mb-4">
                 <span className="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-lg border border-slate-200">{selectedTrip.id}</span>
                 <span className={cn(
-                  "px-3 py-1 rounded-lg text-xs font-bold border",
+                  "badge border",
                   selectedTrip.status === 'In Transit' ? "bg-blue-50 text-blue-700 border-blue-200" :
                   selectedTrip.status === 'Completed' ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
                   "bg-slate-50 text-slate-600 border-slate-200"
@@ -250,7 +250,7 @@ export function Trips() {
                     <div className="flex justify-between items-start mb-1">
                       <span className="font-bold text-sm text-slate-900">{trip.id}</span>
                       <span className={cn(
-                        "text-[10px] font-bold px-2 py-0.5 rounded-md border",
+                        "badge border",
                         trip.status === 'In Transit' ? "bg-blue-100 text-blue-700 border-blue-200" :
                         trip.status === 'Completed' ? "bg-emerald-100 text-emerald-700 border-emerald-200" :
                         "bg-slate-100 text-slate-600 border-slate-200"
@@ -364,8 +364,8 @@ export function Trips() {
             </div>
             
             <div className="px-8 py-5 border-t border-slate-100 bg-slate-50 flex justify-end gap-3">
-              <button onClick={() => setIsDispatchModalOpen(false)} className="px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-200 transition-colors">Cancel</button>
-              <button onClick={() => setIsDispatchModalOpen(false)} className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 shadow-lg shadow-slate-900/20 transition-all">Dispatch Trip</button>
+              <button onClick={() => setIsDispatchModalOpen(false)} className="btn-outline px-6 py-2.5">Cancel</button>
+              <button onClick={() => setIsDispatchModalOpen(false)} className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-6 py-2.5">Dispatch Trip</button>
             </div>
           </div>
         </div>

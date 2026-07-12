@@ -122,7 +122,7 @@ export function Settings() {
           {/* PROFILE SETTINGS */}
           {activeTab === 'profile' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <div className="card">
                 <div className="p-6 border-b border-slate-100">
                   <h2 className="text-xl font-bold text-slate-900">Profile Details</h2>
                   <p className="text-sm text-slate-500 mt-1">Update your personal information and avatar.</p>
@@ -165,7 +165,7 @@ export function Settings() {
                   </div>
                 </div>
                 <div className="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-                  <button className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/20 flex items-center gap-2">
+                  <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-6 py-2.5">
                     <Save size={18} /> Save Changes
                   </button>
                 </div>
@@ -176,7 +176,7 @@ export function Settings() {
           {/* ORGANIZATION SETTINGS */}
           {activeTab === 'organization' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
-              <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <div className="card">
                 <div className="p-6 border-b border-slate-100">
                   <h2 className="text-xl font-bold text-slate-900">Organization Details</h2>
                   <p className="text-sm text-slate-500 mt-1">Manage your company information and billing details.</p>
@@ -196,7 +196,7 @@ export function Settings() {
                     </div>
                 </div>
                 <div className="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-                  <button className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/20 flex items-center gap-2">
+                  <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-6 py-2.5">
                     <Save size={18} /> Update Organization
                   </button>
                 </div>
@@ -207,7 +207,7 @@ export function Settings() {
           {/* NOTIFICATION PREFERENCES */}
           {activeTab === 'notifications' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <div className="card">
                 <div className="p-6 border-b border-slate-100">
                   <h2 className="text-xl font-bold text-slate-900">Notification Preferences</h2>
                   <p className="text-sm text-slate-500 mt-1">Control how and when you receive fleet alerts.</p>
@@ -254,7 +254,7 @@ export function Settings() {
           {/* SECURITY */}
           {activeTab === 'security' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
-              <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <div className="card">
                 <div className="p-6 border-b border-slate-100">
                   <h2 className="text-xl font-bold text-slate-900">Security & Authentication</h2>
                   <p className="text-sm text-slate-500 mt-1">Keep your account secure with 2FA and password management.</p>
@@ -280,7 +280,7 @@ export function Settings() {
                       <input type="password" placeholder="Current Password" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all font-medium" />
                       <input type="password" placeholder="New Password" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all font-medium" />
                       <input type="password" placeholder="Confirm New Password" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all font-medium" />
-                      <button className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/20">
+                      <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-6 py-2.5">
                         Update Password
                       </button>
                     </div>
@@ -293,7 +293,7 @@ export function Settings() {
           {/* LANGUAGE */}
           {activeTab === 'language' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
-              <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <div className="card">
                 <div className="p-6 border-b border-slate-100">
                   <h2 className="text-xl font-bold text-slate-900">Language & Region</h2>
                   <p className="text-sm text-slate-500 mt-1">Configure your regional settings.</p>
@@ -322,7 +322,7 @@ export function Settings() {
           {/* FLEET PREFERENCES */}
           {activeTab === 'fleet' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <div className="card">
                 <div className="p-6 border-b border-slate-100">
                   <h2 className="text-xl font-bold text-slate-900">Fleet Preferences</h2>
                   <p className="text-sm text-slate-500 mt-1">Configure global units and maintenance thresholds.</p>
@@ -349,7 +349,7 @@ export function Settings() {
                     </div>
                 </div>
                 <div className="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-                  <button className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/20 flex items-center gap-2">
+                  <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-6 py-2.5">
                     <Save size={18} /> Save Fleet Settings
                   </button>
                 </div>
@@ -360,13 +360,13 @@ export function Settings() {
           {/* ROLE MANAGEMENT */}
           {activeTab === 'roles' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+              <div className="card">
                 <div className="p-6 border-b border-slate-100 flex justify-between items-center">
                   <div>
                     <h2 className="text-xl font-bold text-slate-900">Role Management</h2>
                     <p className="text-sm text-slate-500 mt-1">Manage team members and access levels.</p>
                   </div>
-                  <button onClick={handleInvite} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+                  <button onClick={handleInvite} className="btn-primary py-2 px-4">
                     Invite Member
                   </button>
                 </div>
@@ -391,7 +391,7 @@ export function Settings() {
                           </td>
                           <td className="px-6 py-4 font-medium text-slate-600">{role.email}</td>
                           <td className="px-6 py-4">
-                            <span className={cn("border px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider", role.roleClass)}>
+                            <span className={cn("badge border", role.roleClass)}>
                               {role.role}
                             </span>
                           </td>

@@ -116,8 +116,8 @@ export function Notifications() {
           <div 
             key={notification.id} 
             className={cn(
-              "relative bg-white/60 backdrop-blur-xl border border-white/50 p-5 sm:p-6 rounded-3xl shadow-xl transition-all duration-300 group hover:bg-white/80",
-              !notification.read ? "shadow-blue-900/5" : "shadow-slate-200/50 opacity-75"
+              "relative card p-5 sm:p-6 transition-all duration-300 group hover:shadow-md",
+              !notification.read ? "shadow-blue-900/5" : "opacity-75"
             )}
           >
             {/* Unread Indicator */}
@@ -151,10 +151,10 @@ export function Notifications() {
                 
                 {/* Actions */}
                 <div className="flex items-center gap-3 mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button className="text-xs font-bold bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition-colors shadow-md">
+                  <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-4 py-2 text-xs">
                     View Details
                   </button>
-                  <button className="text-xs font-bold bg-white text-slate-700 border border-slate-200 px-4 py-2 rounded-lg hover:bg-slate-50 transition-colors shadow-sm">
+                  <button className="btn-outline px-4 py-2 text-xs">
                     Dismiss
                   </button>
                 </div>
@@ -168,7 +168,7 @@ export function Notifications() {
             </div>
           </div>
         )) : (
-          <div className="text-center py-20 bg-white/50 backdrop-blur-md rounded-3xl border border-white/50 shadow-sm">
+          <div className="text-center py-20 card">
             <Bell size={48} className="mx-auto text-slate-300 mb-4" />
             <h3 className="text-lg font-bold text-slate-900">No notifications found</h3>
             <p className="text-slate-500 font-medium">You're all caught up! Try adjusting your filters.</p>

@@ -14,7 +14,8 @@ import {
   Search,
   Menu,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Radar
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -25,6 +26,7 @@ export function cn(...inputs: ClassValue[]) {
 
 const navItems = [
   { name: 'Dashboard', path: '/app', icon: LayoutDashboard },
+  { name: 'Live Map', path: '/app/monitoring', icon: Radar },
   { name: 'Vehicles', path: '/app/vehicles', icon: Truck },
   { name: 'Drivers', path: '/app/drivers', icon: Users },
   { name: 'Trips', path: '/app/trips', icon: Map },
@@ -38,6 +40,7 @@ const navItems = [
 export function Layout() {
   const location = useLocation();
   const isLoginPage = location.pathname === '/login';
+  const isMonitoring = location.pathname === '/app/monitoring';
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   if (isLoginPage) {
@@ -150,8 +153,8 @@ export function Layout() {
         </header>
 
         {/* Page Content */}
-        <div className="flex-1 overflow-y-auto p-6 md:p-8 bg-[#F8FAFC]">
-          <div className="max-w-[1600px] mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className={cn("flex-1 overflow-y-auto bg-[#F8FAFC]", isMonitoring ? "p-0 bg-slate-950" : "p-6 md:p-8")}>
+          <div className={cn("mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500", isMonitoring ? "max-w-none h-full" : "max-w-[1600px]")}>
             <Outlet />
           </div>
         </div>

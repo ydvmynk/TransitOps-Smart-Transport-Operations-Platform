@@ -40,7 +40,7 @@ import { Link } from 'react-router-dom';
 
 function MetricCard({ title, value, icon: Icon, trend, trendValue, colorClass }: any) {
   return (
-    <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+    <div className="card p-6 relative group">
       <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110">
         <Icon size={120} />
       </div>
@@ -77,7 +77,7 @@ export function Dashboard() {
             <option>Last 30 days</option>
             <option>This month</option>
           </select>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm shadow-blue-600/20">
+          <button className="btn-primary">
             Download Report
           </button>
         </div>
@@ -123,7 +123,7 @@ export function Dashboard() {
         <div className="xl:col-span-2 space-y-6">
           
           {/* Live Fleet Map Placeholder */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden p-6 relative">
+          <div className="card p-6 relative">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-slate-900">Live Fleet Map</h2>
               <div className="flex gap-2">
@@ -179,7 +179,7 @@ export function Dashboard() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Utilization Chart */}
-            <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+            <div className="card p-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">Fleet Utilization</h2>
@@ -205,7 +205,7 @@ export function Dashboard() {
             </div>
 
             {/* Fuel Analytics */}
-            <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+            <div className="card p-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">Fuel Consumption</h2>
@@ -227,7 +227,7 @@ export function Dashboard() {
           </div>
 
           {/* Recent Trips */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+          <div className="card">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900">Recent Trips</h2>
               <Link to="/app/trips" className="text-sm font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
@@ -291,7 +291,7 @@ export function Dashboard() {
         <div className="space-y-6">
           
           {/* Weather Widget */}
-          <div className="bg-gradient-to-br from-blue-900 to-indigo-900 rounded-3xl border border-blue-800 shadow-lg p-6 text-white relative overflow-hidden">
+          <div className="bg-gradient-to-br from-blue-900 to-indigo-900 rounded-[20px] border border-blue-800 shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-8 text-white relative overflow-hidden hover:-translate-y-0.5 transition-transform duration-300">
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <CloudSun size={120} />
             </div>
@@ -314,7 +314,7 @@ export function Dashboard() {
           </div>
 
           {/* Live Alerts */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-8">
             <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <AlertTriangle size={20} className="text-amber-500" />
               Live Alerts
@@ -334,7 +334,7 @@ export function Dashboard() {
           </div>
 
           {/* Maintenance Reminders */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-8">
             <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <Wrench size={20} className="text-slate-600" />
               Maintenance Due
@@ -363,23 +363,23 @@ export function Dashboard() {
           </div>
 
           {/* Activity Timeline */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-8">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <Clock size={20} className="text-slate-600" />
               Activity Timeline
             </h2>
-            <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-slate-200 before:to-transparent">
+            <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-slate-200 before:to-transparent">
               {activityTimeline.map((item, index) => (
-                <div key={item.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                <div key={item.id} className="relative flex items-center gap-6 group">
                   <div className={cn(
-                    "flex items-center justify-center w-10 h-10 rounded-full border-4 border-white shadow-sm shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10",
+                    "flex items-center justify-center w-10 h-10 rounded-full border-4 border-white shadow-sm shrink-0 z-10",
                     item.type === 'success' ? 'bg-emerald-500' :
                     item.type === 'warning' ? 'bg-amber-500' :
                     item.type === 'info' ? 'bg-blue-500' : 'bg-slate-400'
                   )}>
                     <CheckCircle2 size={16} className="text-white opacity-90" />
                   </div>
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-slate-50 p-4 rounded-2xl border border-slate-100 hover:shadow-md transition-shadow">
+                  <div className="flex-1 bg-slate-50 p-4 rounded-2xl border border-slate-100 hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between mb-1">
                       <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
                       <time className="text-xs font-semibold text-slate-400">{item.time}</time>

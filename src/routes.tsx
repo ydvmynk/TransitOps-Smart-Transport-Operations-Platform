@@ -11,6 +11,7 @@ import { FuelExpenses } from './pages/FuelExpenses';
 import { Reports } from './pages/Reports';
 import { Notifications } from './pages/Notifications';
 import { Settings } from './pages/Settings';
+import { Monitoring } from './pages/Monitoring';
 
 export const router = createBrowserRouter([
   {
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Dashboard /> },
+      { path: 'monitoring', element: <Monitoring /> },
       { path: 'vehicles', element: <Vehicles /> },
       { path: 'drivers', element: <Drivers /> },
       { path: 'trips', element: <Trips /> },

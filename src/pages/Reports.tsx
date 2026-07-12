@@ -61,10 +61,10 @@ export function Reports() {
           </div>
           
           {/* Export Actions */}
-          <button className="bg-white border border-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2">
+          <button className="btn-outline px-4 py-2.5">
             <FileText size={18} /> Export CSV
           </button>
-          <button className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/20 flex items-center gap-2">
+          <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-5 py-2.5">
             <Download size={18} /> Export PDF
           </button>
         </div>
@@ -74,7 +74,7 @@ export function Reports() {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         
         {/* Total Revenue */}
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm relative overflow-hidden group">
+        <div className="card p-6 relative group">
           <div className="absolute -right-4 -top-4 opacity-5 group-hover:scale-110 transition-transform text-blue-600">
             <DollarSign size={120} />
           </div>
@@ -108,7 +108,7 @@ export function Reports() {
         </div>
 
         {/* Fleet Utilization */}
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm relative overflow-hidden group">
+        <div className="card p-6 relative group">
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-slate-500 font-semibold text-sm">Avg Fleet Utilization</h3>
@@ -122,7 +122,7 @@ export function Reports() {
         </div>
 
         {/* Cost Per Mile */}
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm relative overflow-hidden group">
+        <div className="card p-6 relative group">
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-slate-500 font-semibold text-sm">Avg Cost Per Mile</h3>
@@ -141,7 +141,7 @@ export function Reports() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         {/* Revenue vs Operational Cost (Line/Area Chart) */}
-        <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6 flex flex-col">
+        <div className="lg:col-span-2 card p-6 flex flex-col">
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Revenue vs. Cost</h2>
@@ -210,7 +210,7 @@ export function Reports() {
         </div>
 
         {/* Fleet Utilization Heatmap */}
-        <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+        <div className="card p-6">
           <h2 className="text-lg font-bold text-slate-900 mb-1">Fleet Utilization Heatmap</h2>
           <p className="text-xs text-slate-500 font-medium mb-6">Active vehicles by hour & day</p>
           
@@ -277,7 +277,7 @@ export function Reports() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         {/* Vehicle ROI Leaderboard */}
-        <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+        <div className="card">
           <div className="p-6 border-b border-slate-100 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Vehicle ROI Analysis</h2>
@@ -310,7 +310,7 @@ export function Reports() {
         </div>
 
         {/* Driver Performance Matrix */}
-        <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+        <div className="card">
            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Driver Performance</h2>
@@ -346,7 +346,7 @@ export function Reports() {
                     <td className="px-6 py-4 font-bold text-slate-700">{d.onTimeRate}%</td>
                     <td className="px-6 py-4">
                       <span className={cn(
-                        "px-2.5 py-1 rounded-md text-[10px] font-bold",
+                        "badge",
                         d.incidents === 0 ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-red-600"
                       )}>
                         {d.incidents} {d.incidents === 1 ? 'Incident' : 'Incidents'}

@@ -61,10 +61,10 @@ export function Drivers() {
           <p className="text-slate-500 mt-1">Manage personnel, track safety scores, and monitor compliance.</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="bg-white border border-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2">
+          <button className="btn-outline px-4 py-2.5">
             Export Roster
           </button>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm shadow-blue-600/20 flex items-center gap-2">
+          <button className="btn-primary px-5 py-2.5">
             <UserPlus size={18} />
             Add Driver
           </button>
@@ -95,28 +95,28 @@ export function Drivers() {
 
       {/* KPIs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600"><Users size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{totalDrivers}</div>
             <div className="text-sm font-medium text-slate-500">Total Drivers</div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600"><CheckCircle2 size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{onDutyDrivers}</div>
             <div className="text-sm font-medium text-slate-500">On Duty</div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400"><Clock size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{offDutyDrivers}</div>
             <div className="text-sm font-medium text-slate-500">Off Duty</div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-red-600"><ShieldCheck size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{suspendedDrivers}</div>
@@ -133,7 +133,7 @@ export function Drivers() {
             <div 
               key={driver.id} 
               onClick={() => setSelectedDriver(driver)}
-              className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6 hover:shadow-lg transition-all cursor-pointer group"
+              className="card p-6 cursor-pointer"
             >
               <div className="flex items-start justify-between">
                 <div className="flex gap-4">
@@ -171,7 +171,7 @@ export function Drivers() {
       </div>
 
       {/* Data Table */}
-      <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+      <div className="card">
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row items-center gap-4 justify-between bg-slate-50/30">
           <div className="relative flex-1 w-full max-w-md group">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors" size={18} />
@@ -262,7 +262,7 @@ export function Drivers() {
                     </td>
                     <td className="px-6 py-4">
                       <span className={cn(
-                        "px-3 py-1.5 rounded-full text-xs font-bold",
+                        "badge",
                         driver.status === 'On Duty' ? "bg-blue-50 text-blue-700" :
                         driver.status === 'Off Duty' ? "bg-slate-100 text-slate-600" : "bg-red-50 text-red-700"
                       )}>
@@ -328,7 +328,7 @@ export function Drivers() {
 
             <div className="flex-1 overflow-y-auto bg-slate-50 p-6 space-y-6">
               {/* Contact Info */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <Phone size={16} className="text-blue-600" /> Contact Details
                 </h3>
@@ -345,7 +345,7 @@ export function Drivers() {
               </div>
 
               {/* License Info */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <FileText size={16} className="text-indigo-600" /> License Information
                 </h3>
@@ -368,7 +368,7 @@ export function Drivers() {
               </div>
 
               {/* Performance */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <Activity size={16} className="text-emerald-600" /> Activity & Performance
                 </h3>
@@ -389,7 +389,7 @@ export function Drivers() {
               </div>
 
               {/* Documents */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <FileText size={16} className="text-amber-600" /> Documents
                 </h3>

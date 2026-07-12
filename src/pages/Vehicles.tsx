@@ -45,12 +45,12 @@ export function Vehicles() {
           <p className="text-slate-500 mt-1">Manage, track, and maintain your fleet assets.</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="bg-white border border-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2">
+          <button className="btn-outline px-4 py-2.5">
             Export CSV
           </button>
           <button 
             onClick={() => setIsDrawerOpen(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm shadow-blue-600/20 flex items-center gap-2"
+            className="btn-primary px-5 py-2.5"
           >
             <Plus size={18} />
             Add Vehicle
@@ -60,28 +60,28 @@ export function Vehicles() {
 
       {/* Fleet Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600"><Truck size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{totalVehicles}</div>
             <div className="text-sm font-medium text-slate-500">Total Assets</div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600"><CheckCircle2 size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{activeVehicles}</div>
             <div className="text-sm font-medium text-slate-500">Active / En Route</div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600"><ShieldAlert size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{availableVehicles}</div>
             <div className="text-sm font-medium text-slate-500">Available</div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm flex items-center gap-4">
+        <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600"><Wrench size={24} /></div>
           <div>
             <div className="text-2xl font-bold text-slate-900">{maintenanceVehicles}</div>
@@ -91,7 +91,7 @@ export function Vehicles() {
       </div>
 
       {/* Table Section */}
-      <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+      <div className="card">
         {/* Toolbar */}
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row items-center gap-4 justify-between bg-slate-50/30">
           <div className="relative flex-1 w-full max-w-md group">
@@ -156,7 +156,7 @@ export function Vehicles() {
                   <td className="px-6 py-4">
                     <div className="flex flex-col gap-2 items-start">
                       <span className={cn(
-                        "px-3 py-1 rounded-full text-xs font-bold",
+                        "badge",
                         vehicle.status === 'Active' ? "bg-blue-50 text-blue-700" :
                         vehicle.status === 'Available' ? "bg-emerald-50 text-emerald-700" :
                         "bg-amber-50 text-amber-700"
@@ -296,13 +296,13 @@ export function Vehicles() {
             <div className="p-6 border-t border-slate-100 bg-slate-50 flex gap-3">
               <button 
                 onClick={() => setIsDrawerOpen(false)}
-                className="flex-1 bg-white border border-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 transition-colors shadow-sm"
+                className="flex-1 btn-outline py-2.5"
               >
                 Cancel
               </button>
               <button 
                 onClick={() => setIsDrawerOpen(false)}
-                className="flex-1 bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm shadow-blue-600/20"
+                className="flex-1 btn-primary py-2.5"
               >
                 Save Vehicle
               </button>

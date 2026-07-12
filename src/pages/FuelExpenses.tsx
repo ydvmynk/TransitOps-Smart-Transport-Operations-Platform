@@ -38,11 +38,11 @@ export function FuelExpenses() {
           <p className="text-slate-500 mt-1">Financial analytics, fuel logs, and operational costs.</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="bg-white border border-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2">
+          <button className="btn-outline px-4 py-2.5">
             <Plus size={18} />
             Add Expense
           </button>
-          <button className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/20 flex items-center gap-2">
+          <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-5 py-2.5">
             <Fuel size={18} />
             Add Fuel Log
           </button>
@@ -64,7 +64,7 @@ export function FuelExpenses() {
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between">
+        <div className="card p-6 flex flex-col justify-between">
           <div className="flex justify-between items-start">
             <h3 className="text-slate-500 font-semibold text-sm">Monthly Fuel Spend</h3>
             <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
@@ -79,7 +79,7 @@ export function FuelExpenses() {
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between">
+        <div className="card p-6 flex flex-col justify-between">
           <div className="flex justify-between items-start">
             <h3 className="text-slate-500 font-semibold text-sm">Fleet Avg Efficiency</h3>
             <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
@@ -94,7 +94,7 @@ export function FuelExpenses() {
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between">
+        <div className="card p-6 flex flex-col justify-between">
           <div className="flex justify-between items-start">
             <h3 className="text-slate-500 font-semibold text-sm">Avg Cost Per Mile</h3>
             <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
@@ -115,7 +115,7 @@ export function FuelExpenses() {
         <div className="lg:col-span-1 space-y-8">
           
           {/* Expense Breakdown */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <PieChart className="text-indigo-500" size={20} /> Expense Breakdown
             </h2>
@@ -138,7 +138,7 @@ export function FuelExpenses() {
           </div>
 
           {/* Efficiency Leaderboard */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6">Efficiency Leaderboard</h2>
             <div className="space-y-3">
               {vehicleFuelComparison.map((veh, index) => (
@@ -164,7 +164,7 @@ export function FuelExpenses() {
 
         {/* Right Column: Data Tables */}
         <div className="lg:col-span-2">
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden flex flex-col h-full">
+          <div className="card flex flex-col h-full">
             
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex bg-slate-200/50 p-1 rounded-xl">
@@ -238,7 +238,7 @@ export function FuelExpenses() {
                         <td className="px-6 py-4 font-medium text-slate-500">{exp.date}</td>
                         <td className="px-6 py-4">
                           <span className={cn(
-                            "px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider",
+                            "badge",
                             exp.category === 'Tolls' ? "bg-amber-50 text-amber-600 border border-amber-100" :
                             exp.category === 'Maintenance' ? "bg-emerald-50 text-emerald-600 border border-emerald-100" :
                             exp.category === 'Software' ? "bg-indigo-50 text-indigo-600 border border-indigo-100" :

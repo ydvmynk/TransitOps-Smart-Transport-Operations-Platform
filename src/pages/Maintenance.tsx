@@ -33,7 +33,7 @@ export function Maintenance() {
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Fleet Maintenance</h1>
           <p className="text-slate-500 mt-1">Diagnostic center, service schedules, and health tracking.</p>
         </div>
-        <button className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/20 flex items-center gap-2">
+        <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-5 py-2.5">
           <Wrench size={18} />
           Add Maintenance Record
         </button>
@@ -57,7 +57,7 @@ export function Maintenance() {
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between">
+        <div className="card p-6 flex flex-col justify-between">
           <div className="flex justify-between items-start">
             <h3 className="text-slate-500 font-semibold">Scheduled Services</h3>
             <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600">
@@ -70,7 +70,7 @@ export function Maintenance() {
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between">
+        <div className="card p-6 flex flex-col justify-between">
           <div className="flex justify-between items-start">
             <h3 className="text-slate-500 font-semibold">Monthly Cost (Parts & Labor)</h3>
             <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
@@ -89,7 +89,7 @@ export function Maintenance() {
         {/* Left Column: Vehicle Health Deep Dive */}
         <div className="lg:col-span-2 space-y-8">
           
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-6">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">Vehicle Diagnostics</h2>
@@ -200,7 +200,7 @@ export function Maintenance() {
           </div>
 
           {/* Maintenance History Table */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden">
+          <div className="card">
              <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900">Fleet Service History</h2>
               <button className="text-sm font-bold text-blue-600 hover:text-blue-700">View All</button>
@@ -226,7 +226,7 @@ export function Maintenance() {
                       </td>
                       <td className="px-6 py-4">
                         <span className={cn(
-                          "px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider",
+                          "badge",
                           record.type === 'repair' ? "bg-red-50 text-red-600 border border-red-100" :
                           record.type === 'inspection' ? "bg-blue-50 text-blue-600 border border-blue-100" :
                           "bg-emerald-50 text-emerald-600 border border-emerald-100"
@@ -246,7 +246,7 @@ export function Maintenance() {
         <div className="space-y-8">
           
           {/* Upcoming Schedule */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <Calendar className="text-blue-500" size={20} /> Upcoming Schedule
             </h2>
@@ -256,7 +256,7 @@ export function Maintenance() {
                   <div className="flex justify-between items-start mb-2">
                     <span className="font-bold text-slate-900">{task.vehicle}</span>
                     <span className={cn(
-                      "text-[10px] font-bold px-2 py-1 rounded-md border",
+                      "badge border",
                       task.status === 'In Progress' ? "bg-orange-50 text-orange-600 border-orange-200" : "bg-slate-50 text-slate-600 border-slate-200"
                     )}>{task.status}</span>
                   </div>
@@ -267,13 +267,13 @@ export function Maintenance() {
                 </div>
               ))}
             </div>
-            <button className="w-full mt-4 py-3 rounded-xl border-2 border-dashed border-slate-200 text-slate-500 font-bold text-sm hover:border-slate-300 hover:text-slate-700 transition-colors">
+            <button className="w-full mt-4 py-3 rounded-xl border-2 border-dashed border-slate-200 text-slate-500 font-bold text-sm hover:border-slate-300 hover:text-slate-700 transition-colors bg-white">
               Schedule Service
             </button>
           </div>
 
           {/* Cost Analytics Chart Placeholder */}
-          <div className="bg-white rounded-3xl border border-slate-200/60 shadow-sm p-6">
+          <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <BarChart3 className="text-emerald-500" size={20} /> Cost Analytics
             </h2>
