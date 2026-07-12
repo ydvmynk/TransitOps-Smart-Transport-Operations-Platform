@@ -1,0 +1,10 @@
+{
+  "description": "Manage transport fleets efficiently with real-time tracking, maintenance, and expense monitoring designed for logistics companies and fleet managers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
