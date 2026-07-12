@@ -19,13 +19,11 @@ export function Vehicles() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
 
-  // Stats calculation
   const totalVehicles = vehicles.length;
   const activeVehicles = vehicles.filter(v => v.status === 'Active').length;
   const maintenanceVehicles = vehicles.filter(v => v.status === 'Maintenance').length;
   const availableVehicles = vehicles.filter(v => v.status === 'Available').length;
 
-  // Filtering
   const filteredVehicles = useMemo(() => {
     return vehicles.filter(v => {
       const matchesSearch = v.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -38,7 +36,6 @@ export function Vehicles() {
 
   return (
     <div className="space-y-8 relative">
-      {/* Header */}
       <div className="flex items-end justify-between">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Vehicles</h1>
@@ -58,7 +55,6 @@ export function Vehicles() {
         </div>
       </div>
 
-      {/* Fleet Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600"><Truck size={24} /></div>
@@ -90,9 +86,7 @@ export function Vehicles() {
         </div>
       </div>
 
-      {/* Table Section */}
       <div className="card">
-        {/* Toolbar */}
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row items-center gap-4 justify-between bg-slate-50/30">
           <div className="relative flex-1 w-full max-w-md group">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors" size={18} />
@@ -121,7 +115,6 @@ export function Vehicles() {
           </div>
         </div>
 
-        {/* Data Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-100">
@@ -137,7 +130,6 @@ export function Vehicles() {
             <tbody className="divide-y divide-slate-100/80">
               {filteredVehicles.map((vehicle) => (
                 <tr key={vehicle.id} className="hover:bg-slate-50/50 transition-colors group">
-                  {/* Details */}
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-500 shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors shadow-sm">
@@ -152,7 +144,6 @@ export function Vehicles() {
                       </div>
                     </div>
                   </td>
-                  {/* Status */}
                   <td className="px-6 py-4">
                     <div className="flex flex-col gap-2 items-start">
                       <span className={cn(
@@ -169,12 +160,10 @@ export function Vehicles() {
                       </span>
                     </div>
                   </td>
-                  {/* Capacity */}
                   <td className="px-6 py-4">
                     <div className="font-semibold text-slate-700">{vehicle.type}</div>
                     <div className="text-slate-500 mt-1 font-medium">{vehicle.capacity}</div>
                   </td>
-                  {/* Assignment */}
                   <td className="px-6 py-4">
                     {vehicle.driverAssignment === 'Unassigned' ? (
                       <span className="text-slate-400 italic">Unassigned</span>
@@ -187,7 +176,6 @@ export function Vehicles() {
                       </div>
                     )}
                   </td>
-                  {/* Mileage & Fuel */}
                   <td className="px-6 py-4">
                     <div className="font-semibold text-slate-700">{vehicle.mileage.toLocaleString()} mi</div>
                     <div className="w-24 mt-2">
@@ -199,7 +187,6 @@ export function Vehicles() {
                       </div>
                     </div>
                   </td>
-                  {/* Actions */}
                   <td className="px-6 py-4 text-right">
                     <button className="p-2 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-colors">
                       <MoreVertical size={20} />
@@ -221,18 +208,14 @@ export function Vehicles() {
         </div>
       </div>
 
-      {/* Slide-over Drawer for Add/Edit Vehicle */}
       {isDrawerOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden">
-          {/* Backdrop */}
           <div 
             className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
             onClick={() => setIsDrawerOpen(false)}
           />
           
-          {/* Drawer */}
           <div className="absolute inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
-            {/* Drawer Header */}
             <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-white">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">Add New Vehicle</h2>
@@ -246,7 +229,6 @@ export function Vehicles() {
               </button>
             </div>
 
-            {/* Drawer Body - Form */}
             <div className="flex-1 overflow-y-auto p-6">
               <div className="space-y-6">
                 <div>
@@ -292,7 +274,6 @@ export function Vehicles() {
               </div>
             </div>
 
-            {/* Drawer Footer */}
             <div className="p-6 border-t border-slate-100 bg-slate-50 flex gap-3">
               <button 
                 onClick={() => setIsDrawerOpen(false)}

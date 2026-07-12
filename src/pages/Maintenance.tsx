@@ -21,13 +21,11 @@ import { cn } from '../components/Layout';
 export function Maintenance() {
   const [selectedVehicle, setSelectedVehicle] = useState(vehicleDiagnostics[0]);
 
-  // Overall stats
   const avgHealth = Math.round(vehicleDiagnostics.reduce((acc, curr) => acc + curr.overallHealth, 0) / vehicleDiagnostics.length);
   const scheduledTasks = maintenanceSchedule.filter(t => t.status === 'Scheduled').length;
   
   return (
     <div className="space-y-8 pb-12">
-      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Fleet Maintenance</h1>
@@ -39,7 +37,6 @@ export function Maintenance() {
         </button>
       </div>
 
-      {/* Top Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl p-6 text-white shadow-xl shadow-blue-900/10 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-6 opacity-10">
@@ -86,7 +83,6 @@ export function Maintenance() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
-        {/* Left Column: Vehicle Health Deep Dive */}
         <div className="lg:col-span-2 space-y-8">
           
           <div className="card p-6">
@@ -106,10 +102,8 @@ export function Maintenance() {
               </select>
             </div>
 
-            {/* Diagnostic Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               
-              {/* Oil Life */}
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex flex-col items-center text-center">
                 <Settings className="text-slate-400 mb-3" size={24} />
                 <div className="relative w-16 h-16 mb-2">
@@ -128,7 +122,6 @@ export function Maintenance() {
                 <h4 className="text-xs font-bold text-slate-500 uppercase">Oil Life</h4>
               </div>
 
-              {/* Brake Pad */}
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex flex-col items-center text-center">
                 <Disc3 className="text-slate-400 mb-3" size={24} />
                 <div className="w-full flex-1 flex flex-col justify-center px-2 mb-2">
@@ -142,7 +135,6 @@ export function Maintenance() {
                 <h4 className="text-xs font-bold text-slate-500 uppercase mt-auto">Brake Pad</h4>
               </div>
 
-              {/* Battery */}
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex flex-col items-center text-center justify-between">
                 <Battery className={selectedVehicle.batteryVoltage > 12.0 ? "text-emerald-500 mb-2" : "text-red-500 mb-2"} size={28} />
                 <div>
@@ -154,7 +146,6 @@ export function Maintenance() {
                 <h4 className="text-xs font-bold text-slate-500 uppercase mt-2">Battery</h4>
               </div>
 
-              {/* Engine Temp */}
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex flex-col items-center text-center justify-between">
                 <Thermometer className={selectedVehicle.engineTemp < 210 ? "text-blue-500 mb-2" : "text-red-500 mb-2"} size={28} />
                 <div>
@@ -168,13 +159,11 @@ export function Maintenance() {
 
             </div>
 
-            {/* Tire Tread Depth (Tesla Style) */}
             <div className="mt-6 bg-slate-50 rounded-2xl p-6 border border-slate-100">
               <h4 className="text-sm font-bold text-slate-900 mb-6 flex items-center gap-2">
                 <CircleDashed size={18} className="text-slate-400" /> Tire Tread Depth (in 32nds)
               </h4>
               <div className="flex justify-around items-center max-w-md mx-auto">
-                {/* Front Left */}
                 <div className="text-center">
                   <div className={cn("text-lg font-bold mb-2", selectedVehicle.tireTread.frontLeft > 4 ? "text-emerald-600" : "text-red-600")}>{selectedVehicle.tireTread.frontLeft}</div>
                   <div className="w-12 h-20 bg-slate-200 rounded-md border-2 border-slate-300 relative overflow-hidden">
@@ -183,10 +172,8 @@ export function Maintenance() {
                   <div className="text-xs font-semibold text-slate-500 mt-2">FL</div>
                 </div>
                 
-                {/* Car Outline / Divider */}
                 <div className="w-16 h-32 border-2 border-slate-300 rounded-3xl opacity-30"></div>
 
-                {/* Front Right */}
                 <div className="text-center">
                   <div className={cn("text-lg font-bold mb-2", selectedVehicle.tireTread.frontRight > 4 ? "text-emerald-600" : "text-red-600")}>{selectedVehicle.tireTread.frontRight}</div>
                   <div className="w-12 h-20 bg-slate-200 rounded-md border-2 border-slate-300 relative overflow-hidden">
@@ -199,7 +186,6 @@ export function Maintenance() {
 
           </div>
 
-          {/* Maintenance History Table */}
           <div className="card">
              <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900">Fleet Service History</h2>
@@ -242,10 +228,8 @@ export function Maintenance() {
           </div>
         </div>
 
-        {/* Right Column: Schedule & Timeline */}
         <div className="space-y-8">
           
-          {/* Upcoming Schedule */}
           <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <Calendar className="text-blue-500" size={20} /> Upcoming Schedule
@@ -272,7 +256,6 @@ export function Maintenance() {
             </button>
           </div>
 
-          {/* Cost Analytics Chart Placeholder */}
           <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <BarChart3 className="text-emerald-500" size={20} /> Cost Analytics

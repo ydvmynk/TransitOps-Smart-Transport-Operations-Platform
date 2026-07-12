@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { cn } from '../components/Layout';
 
-// Custom Toggle Switch Component
 function Toggle({ enabled, onChange }: { enabled: boolean, onChange: () => void }) {
   return (
     <button 
@@ -47,7 +46,6 @@ export function Settings() {
     { id: 'roles', label: 'Role Management', icon: Users },
   ];
 
-  // Dummy states for toggles
   const [toggles, setToggles] = useState<Record<string, boolean>>({
     emailAlerts: true,
     smsAlerts: false,
@@ -84,7 +82,6 @@ export function Settings() {
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-12">
       
-      {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Settings</h1>
         <p className="text-slate-500 mt-1">Manage your account, organization, and fleet preferences.</p>
@@ -92,7 +89,6 @@ export function Settings() {
 
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         
-        {/* Left Sidebar Navigation */}
         <div className="w-full lg:w-64 shrink-0 bg-white border border-slate-200/60 rounded-3xl p-3 shadow-sm sticky top-24 z-10">
           <nav className="flex flex-col space-y-1">
             {tabs.map((tab) => {
@@ -116,10 +112,8 @@ export function Settings() {
           </nav>
         </div>
 
-        {/* Main Content Area */}
         <div className="flex-1 w-full space-y-6">
           
-          {/* PROFILE SETTINGS */}
           {activeTab === 'profile' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="card">
@@ -128,7 +122,6 @@ export function Settings() {
                   <p className="text-sm text-slate-500 mt-1">Update your personal information and avatar.</p>
                 </div>
                 <div className="p-6 space-y-8">
-                  {/* Avatar Section */}
                   <div className="flex items-center gap-6">
                     <div className="relative group">
                       <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-3xl font-bold text-white shadow-lg ring-4 ring-white">
@@ -173,7 +166,6 @@ export function Settings() {
             </div>
           )}
 
-          {/* ORGANIZATION SETTINGS */}
           {activeTab === 'organization' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
               <div className="card">
@@ -204,7 +196,6 @@ export function Settings() {
             </div>
           )}
 
-          {/* NOTIFICATION PREFERENCES */}
           {activeTab === 'notifications' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="card">
@@ -251,7 +242,6 @@ export function Settings() {
             </div>
           )}
 
-          {/* SECURITY */}
           {activeTab === 'security' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
               <div className="card">
@@ -290,7 +280,6 @@ export function Settings() {
             </div>
           )}
 
-          {/* LANGUAGE */}
           {activeTab === 'language' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
               <div className="card">
@@ -319,7 +308,6 @@ export function Settings() {
             </div>
           )}
 
-          {/* FLEET PREFERENCES */}
           {activeTab === 'fleet' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="card">
@@ -357,7 +345,6 @@ export function Settings() {
             </div>
           )}
 
-          {/* ROLE MANAGEMENT */}
           {activeTab === 'roles' && (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="card">

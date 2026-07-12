@@ -31,7 +31,6 @@ export function FuelExpenses() {
 
   return (
     <div className="space-y-8 pb-12">
-      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Fuel & Expenses</h1>
@@ -49,7 +48,6 @@ export function FuelExpenses() {
         </div>
       </div>
 
-      {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-3xl p-6 text-white shadow-xl shadow-indigo-900/10 relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
@@ -111,10 +109,8 @@ export function FuelExpenses() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column: Analytics */}
         <div className="lg:col-span-1 space-y-8">
           
-          {/* Expense Breakdown */}
           <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <PieChart className="text-indigo-500" size={20} /> Expense Breakdown
@@ -137,7 +133,6 @@ export function FuelExpenses() {
             </div>
           </div>
 
-          {/* Efficiency Leaderboard */}
           <div className="card p-6">
             <h2 className="text-lg font-bold text-slate-900 mb-6">Efficiency Leaderboard</h2>
             <div className="space-y-3">
@@ -162,7 +157,6 @@ export function FuelExpenses() {
           </div>
         </div>
 
-        {/* Right Column: Data Tables */}
         <div className="lg:col-span-2">
           <div className="card flex flex-col h-full">
             

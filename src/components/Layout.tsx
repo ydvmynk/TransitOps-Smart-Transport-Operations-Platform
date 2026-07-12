@@ -49,7 +49,6 @@ export function Layout() {
 
   return (
     <div className="flex h-screen bg-[#F8FAFC] text-slate-900 font-sans">
-      {/* Sidebar */}
       <aside
         className={cn(
           "bg-[#0F172A] text-slate-300 flex flex-col flex-shrink-0 transition-all duration-300 ease-in-out relative shadow-xl z-20",
@@ -65,11 +64,12 @@ export function Layout() {
 
         <div className="h-16 flex items-center justify-center px-4 border-b border-slate-800/80">
           <Link to="/" className="flex items-center gap-3 text-white overflow-hidden w-full px-2 hover:opacity-90 transition-opacity">
-            <div className="w-8 h-8 min-w-[2rem] bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/50">
-              <Truck size={18} className="text-white" />
+            <div className="w-8 h-8 min-w-[2rem] bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/50 relative overflow-hidden group">
+              <Map className="text-white absolute -right-1.5 -bottom-1.5 opacity-20" size={20} />
+              <Truck size={18} className="text-white relative z-10" />
             </div>
             {sidebarOpen && (
-              <span className="font-semibold text-lg tracking-tight whitespace-nowrap animate-in fade-in duration-300">TransitOps</span>
+              <span className="font-extrabold text-lg tracking-tight whitespace-nowrap animate-in fade-in duration-300 bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">TransitOPS</span>
             )}
           </Link>
         </div>
@@ -93,7 +93,6 @@ export function Layout() {
                   {item.name}
                 </span>
               )}
-              {/* Tooltip for collapsed state */}
               {!sidebarOpen && (
                 <div className="absolute left-full ml-4 px-2 py-1 bg-slate-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-50">
                   {item.name}
@@ -118,9 +117,7 @@ export function Layout() {
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative z-10">
-        {/* Header */}
         <header className="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/80 flex items-center justify-between px-8 flex-shrink-0 sticky top-0 z-10">
           <div className="flex-1 flex items-center gap-4">
             {!sidebarOpen && (
@@ -152,7 +149,6 @@ export function Layout() {
           </div>
         </header>
 
-        {/* Page Content */}
         <div className={cn("flex-1 overflow-y-auto bg-[#F8FAFC]", isMonitoring ? "p-0 bg-slate-950" : "p-6 md:p-8")}>
           <div className={cn("mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500", isMonitoring ? "max-w-none h-full" : "max-w-[1600px]")}>
             <Outlet />

@@ -1,4 +1,4 @@
-import { Truck, ArrowRight, Activity, MapPin } from 'lucide-react';
+import { Truck, ArrowRight, Map } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import Filter from '../imports/Filter';
 
@@ -12,24 +12,19 @@ export function Login() {
 
   return (
     <div className="min-h-screen flex w-full font-sans bg-white">
-      {/* Left Panel - Branding & Illustration */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-slate-950 overflow-hidden items-center justify-center p-12">
-        {/* Background Image */}
+      <div className="hidden lg:flex lg:w-1/2 relative bg-slate-950 overflow-hidden items-start justify-center p-12 pt-6 lg:pt-10">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1506577523015-5126b2a9b692?w=1200&h=1600&fit=crop&auto=format")' }}
         />
         
-        {/* Filter from Figma Import */}
         <div className="absolute inset-0 z-0">
           <Filter />
         </div>
 
-        {/* Glowing Background Orbs */}
         <div className="absolute z-0 top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/30 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute z-0 bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-orange-500/20 rounded-full blur-[120px] pointer-events-none" />
         
-        {/* Route lines decoration */}
         <svg className="absolute inset-0 z-0 w-full h-full opacity-30 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
           <path d="M-100 200 C 200 100, 500 500, 1000 200" fill="none" stroke="url(#login-grad1)" strokeWidth="2" strokeDasharray="6 6" />
           <path d="M0 600 C 400 400, 600 200, 1200 400" fill="none" stroke="url(#login-grad2)" strokeWidth="2" strokeDasharray="4 8" />
@@ -45,63 +40,33 @@ export function Login() {
           </defs>
         </svg>
 
-        {/* Glassmorphism Abstract UI */}
         <div className="relative z-10 w-full max-w-lg">
-          <Link to="/" className="inline-flex items-center gap-2 text-white mb-12 hover:opacity-80 transition-opacity">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/20 backdrop-blur-md">
-              <Truck size={24} className="text-white" />
+          <Link to="/" className="inline-flex items-center gap-3 text-white mb-6 hover:opacity-90 transition-opacity">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-xl shadow-blue-900/20 border border-white/10 relative overflow-hidden group">
+              <Map className="text-white absolute -right-2 -bottom-2 opacity-20" size={24} />
+              <Truck size={22} className="text-white relative z-10 drop-shadow-md" />
             </div>
-            <span className="font-semibold text-2xl tracking-tight drop-shadow-md">TransitOps</span>
+            <span className="font-extrabold text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 drop-shadow-md">TransitOPS</span>
           </Link>
 
-          <h1 className="text-4xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+          <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg tracking-tight">
             The intelligent engine <br/>for your fleet.
           </h1>
-          <p className="text-slate-300 text-lg mb-12 max-w-md drop-shadow-md">
+          <p className="text-slate-300 text-xl max-w-md drop-shadow-md leading-relaxed">
             Monitor telemetry, optimize routing, and manage your entire transport operation from one unified platform.
           </p>
-
-          {/* Floating Stats Card */}
-          <div className="bg-slate-900/70 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 shadow-2xl relative">
-            <div className="absolute top-0 right-8 w-20 h-1 bg-gradient-to-r from-blue-500 to-orange-500 rounded-b-md"></div>
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
-                  <Activity size={24} />
-                </div>
-                <div>
-                  <div className="text-white font-medium">System Status</div>
-                  <div className="text-sm text-emerald-400 flex items-center gap-1">
-                    <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-                    All systems operational
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-slate-950/60 rounded-xl p-4 border border-white/5">
-                <div className="text-sm text-slate-400 mb-1">Active Vehicles</div>
-                <div className="text-2xl font-bold text-white">1,248</div>
-              </div>
-              <div className="bg-slate-950/60 rounded-xl p-4 border border-white/5">
-                <div className="text-sm text-slate-400 mb-1">Current Trips</div>
-                <div className="text-2xl font-bold text-white">492</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Right Panel - Login Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 lg:p-16">
         <div className="w-full max-w-md">
-          {/* Mobile Logo (hidden on desktop) */}
-          <div className="flex lg:hidden items-center gap-2 mb-10">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-md">
-              <Truck size={24} className="text-white" />
+          <Link to="/" className="flex lg:hidden items-center gap-3 mb-10 hover:opacity-90 transition-opacity">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/20 relative overflow-hidden group">
+              <Map className="text-white absolute -right-2 -bottom-2 opacity-20" size={24} />
+              <Truck size={22} className="text-white relative z-10" />
             </div>
-            <span className="font-bold text-2xl tracking-tight text-slate-900">TransitOps</span>
-          </div>
+            <span className="font-extrabold text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">TransitOPS</span>
+          </Link>
 
           <div className="mb-10">
             <h2 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">Welcome back</h2>

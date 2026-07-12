@@ -24,25 +24,21 @@ export function Drivers() {
   const [statusFilter, setStatusFilter] = useState('All');
   const [selectedDriver, setSelectedDriver] = useState<any | null>(null);
 
-  // KPIs
   const totalDrivers = drivers.length;
   const onDutyDrivers = drivers.filter(d => d.status === 'On Duty').length;
   const offDutyDrivers = drivers.filter(d => d.status === 'Off Duty').length;
   const suspendedDrivers = drivers.filter(d => d.status === 'Suspended').length;
 
-  // Alerts
   const expiringLicenses = drivers.filter(d => {
     const expiryDate = new Date(d.licenseExpiry);
     const today = new Date('2026-07-12');
     const diffTime = Math.abs(expiryDate.getTime() - today.getTime());
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays <= 45; // expiring within 45 days
+    return diffDays <= 45; 
   });
 
-  // Highlight Cards (Top 3 by Safety Score)
   const topDrivers = [...drivers].sort((a, b) => b.safetyScore - a.safetyScore).slice(0, 3);
 
-  // Filtered Table Data
   const filteredDrivers = useMemo(() => {
     return drivers.filter(d => {
       const matchesSearch = d.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -54,7 +50,6 @@ export function Drivers() {
 
   return (
     <div className="space-y-8 relative pb-12">
-      {/* Header */}
       <div className="flex items-end justify-between">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Driver Management</h1>
@@ -71,7 +66,6 @@ export function Drivers() {
         </div>
       </div>
 
-      {/* Alerts */}
       {expiringLicenses.length > 0 && (
         <div className="bg-orange-50 border border-orange-200 rounded-2xl p-4 flex items-start gap-4 shadow-sm animate-in fade-in duration-500">
           <div className="bg-orange-100 text-orange-600 p-2 rounded-xl shrink-0 mt-0.5">
@@ -93,7 +87,6 @@ export function Drivers() {
         </div>
       )}
 
-      {/* KPIs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="card p-6 flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600"><Users size={24} /></div>
@@ -125,7 +118,6 @@ export function Drivers() {
         </div>
       </div>
 
-      {/* Highlight Cards */}
       <div>
         <h2 className="text-lg font-bold text-slate-900 mb-4">Top Performers</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -170,7 +162,6 @@ export function Drivers() {
         </div>
       </div>
 
-      {/* Data Table */}
       <div className="card">
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row items-center gap-4 justify-between bg-slate-50/30">
           <div className="relative flex-1 w-full max-w-md group">
@@ -291,7 +282,6 @@ export function Drivers() {
         </div>
       </div>
 
-      {/* Profile Drawer */}
       {selectedDriver && (
         <div className="fixed inset-0 z-50 overflow-hidden">
           <div 
@@ -299,7 +289,6 @@ export function Drivers() {
             onClick={() => setSelectedDriver(null)}
           />
           <div className="absolute inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
-            {/* Header with Photo */}
             <div className="relative pt-12 pb-6 px-6 bg-slate-900 border-b border-slate-800 flex flex-col items-center text-center">
               <button 
                 onClick={() => setSelectedDriver(null)}
@@ -327,7 +316,6 @@ export function Drivers() {
             </div>
 
             <div className="flex-1 overflow-y-auto bg-slate-50 p-6 space-y-6">
-              {/* Contact Info */}
               <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <Phone size={16} className="text-blue-600" /> Contact Details
@@ -344,7 +332,6 @@ export function Drivers() {
                 </div>
               </div>
 
-              {/* License Info */}
               <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <FileText size={16} className="text-indigo-600" /> License Information
@@ -367,7 +354,6 @@ export function Drivers() {
                 </div>
               </div>
 
-              {/* Performance */}
               <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <Activity size={16} className="text-emerald-600" /> Activity & Performance
@@ -388,7 +374,6 @@ export function Drivers() {
                 </div>
               </div>
 
-              {/* Documents */}
               <div className="card p-6">
                 <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <FileText size={16} className="text-amber-600" /> Documents

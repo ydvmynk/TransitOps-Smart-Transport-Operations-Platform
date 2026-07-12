@@ -1,34 +1,34 @@
 import { Link } from 'react-router-dom';
-import { 
-  Truck, 
-  ArrowRight, 
-  BarChart3, 
-  Map, 
-  Zap, 
-  ShieldCheck, 
-  Clock, 
+import {
+  Truck,
+  ArrowRight,
+  BarChart3,
+  Map,
+  Zap,
+  ShieldCheck,
+  Clock,
   Globe,
-  CheckCircle2
+  CheckCircle2,
+  Activity
 } from 'lucide-react';
 import { cn } from '../components/Layout';
 
 export function Landing() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans selection:bg-blue-500/30">
-      {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-white">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-600/20">
-              <Truck size={18} className="text-white" />
+          <div className="flex items-center gap-3 text-white">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-xl shadow-blue-900/20 border border-white/10 relative overflow-hidden group">
+              <Map className="text-white absolute -right-2 -bottom-2 opacity-20" size={24} />
+              <Truck size={22} className="text-white relative z-10 drop-shadow-md" />
             </div>
-            <span className="font-semibold text-xl tracking-tight">TransitOps</span>
+            <span className="font-extrabold text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">TransitOPS</span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
             <a href="#features" className="hover:text-white transition-colors">Features</a>
             <a href="#solutions" className="hover:text-white transition-colors">Solutions</a>
             <a href="#analytics" className="hover:text-white transition-colors">Analytics</a>
-            <a href="#customers" className="hover:text-white transition-colors">Customers</a>
           </div>
           <div className="flex items-center gap-4">
             <Link to="/login" className="text-sm font-medium text-slate-300 hover:text-white transition-colors hidden sm:block">
@@ -42,13 +42,10 @@ export function Landing() {
         </div>
       </nav>
 
-      {/* Hero Section */}
       <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-slate-950 text-white">
-        {/* Abstract Background Gradients & Curves */}
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/30 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-orange-500/20 rounded-full blur-[120px] pointer-events-none" />
-        
-        {/* Route lines decoration */}
+
         <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
           <path d="M-100 200 C 300 100, 600 400, 1200 200" fill="none" stroke="url(#gradient1)" strokeWidth="2" strokeDasharray="6 6" />
           <path d="M-100 400 C 400 500, 800 100, 1400 300" fill="none" stroke="url(#gradient2)" strokeWidth="2" strokeDasharray="4 8" />
@@ -67,12 +64,8 @@ export function Landing() {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-blue-400 text-sm font-medium mb-6 backdrop-blur-md">
-                <span className="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
-                TransitOps Platform 2.0 is live
-              </div>
               <h1 className="text-5xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
-                Intelligent Fleet <br/>
+                Intelligent Fleet <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400">Operations</span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-400 mb-8 leading-relaxed max-w-xl">
@@ -89,9 +82,7 @@ export function Landing() {
               </div>
             </div>
 
-            {/* Hero Visuals / Floating Cards */}
             <div className="relative h-[400px] lg:h-[500px] hidden md:block">
-              {/* 3D-ish Truck Placeholder / Abstract UI */}
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[400px] bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-white/10 shadow-2xl p-6 transform rotate-2 hover:rotate-0 transition-transform duration-500 flex flex-col">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
                   <div className="flex items-center gap-3">
@@ -109,16 +100,14 @@ export function Landing() {
                   </div>
                 </div>
                 <div className="flex-1 bg-slate-950/50 rounded-xl border border-white/5 relative overflow-hidden">
-                   {/* Map visualization abstraction */}
-                   <svg className="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 100 100" preserveAspectRatio="none">
-                     <path d="M10,90 Q30,10 50,50 T90,10" fill="none" stroke="#2563EB" strokeWidth="2" strokeDasharray="4 4" />
-                     <circle cx="10" cy="90" r="3" fill="#F97316" />
-                     <circle cx="90" cy="10" r="3" fill="#2563EB" />
-                   </svg>
+                  <svg className="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M10,90 Q30,10 50,50 T90,10" fill="none" stroke="#2563EB" strokeWidth="2" strokeDasharray="4 4" />
+                    <circle cx="10" cy="90" r="3" fill="#F97316" />
+                    <circle cx="90" cy="10" r="3" fill="#2563EB" />
+                  </svg>
                 </div>
               </div>
 
-              {/* Floating Analytics Card */}
               <div className="absolute left-[-20px] bottom-10 w-64 bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl transform -rotate-3 hover:rotate-0 transition-transform duration-500">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-slate-400">Fleet Efficiency</span>
@@ -135,7 +124,6 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Trusted By Section */}
       <section className="py-10 border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <p className="text-sm font-medium text-slate-400 mb-6 uppercase tracking-wider">Powering next-generation logistics companies</p>
@@ -149,7 +137,6 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Features Grid */}
       <section id="features" className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -182,8 +169,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Dashboard Preview Section */}
-      <section className="py-24 bg-white overflow-hidden">
+      <section id="solutions" className="py-24 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -205,34 +191,48 @@ export function Landing() {
                 Explore the Dashboard <ArrowRight size={20} />
               </Link>
             </div>
-            
-            {/* Mock UI Composition */}
+
             <div className="relative">
               <div className="absolute inset-0 bg-blue-100 rounded-[2.5rem] transform rotate-3 scale-105"></div>
-              <div className="relative bg-white rounded-3xl border border-slate-200 shadow-2xl p-2 flex flex-col h-[500px] overflow-hidden">
-                {/* Mock Header */}
-                <div className="h-12 border-b border-slate-100 flex items-center px-4 gap-4">
+              <div className="relative bg-slate-900 rounded-3xl border border-slate-700 shadow-2xl p-2 flex flex-col h-[500px] overflow-hidden">
+                <div className="h-12 border-b border-slate-800 flex items-center px-4 gap-4 bg-slate-900">
                   <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                    <div className="w-3 h-3 rounded-full bg-amber-400"></div>
-                    <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
+                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-amber-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
                   </div>
-                  <div className="flex-1 h-6 bg-slate-100 rounded-md"></div>
+                  <div className="flex-1 flex justify-center">
+                    <div className="w-48 h-5 bg-slate-800 rounded-md"></div>
+                  </div>
                 </div>
-                {/* Mock Body */}
-                <div className="flex flex-1 overflow-hidden">
-                  <div className="w-48 border-r border-slate-100 p-4 space-y-3">
-                    <div className="h-8 bg-blue-50 rounded-lg"></div>
-                    <div className="h-8 bg-slate-50 rounded-lg"></div>
-                    <div className="h-8 bg-slate-50 rounded-lg"></div>
+                <div className="flex flex-1 overflow-hidden bg-slate-950">
+                  <div className="w-48 border-r border-slate-800 p-4 space-y-3 bg-slate-900/50">
+                    <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-blue-600/20 text-blue-400"><BarChart3 size={16} /> <div className="h-2 w-16 bg-blue-400/50 rounded-full"></div></div>
+                    <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-slate-500"><Map size={16} /> <div className="h-2 w-20 bg-slate-700 rounded-full"></div></div>
+                    <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-slate-500"><Truck size={16} /> <div className="h-2 w-12 bg-slate-700 rounded-full"></div></div>
                   </div>
                   <div className="flex-1 p-6 space-y-6">
                     <div className="flex gap-4">
-                      <div className="flex-1 h-24 bg-slate-50 rounded-xl border border-slate-100"></div>
-                      <div className="flex-1 h-24 bg-slate-50 rounded-xl border border-slate-100"></div>
-                      <div className="flex-1 h-24 bg-slate-50 rounded-xl border border-slate-100"></div>
+                      <div className="flex-1 h-24 bg-slate-900 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
+                        <div className="text-slate-500"><Activity size={16} /></div>
+                        <div><div className="text-xl font-bold text-white">92%</div><div className="h-1.5 w-full bg-slate-800 mt-2 rounded-full"><div className="h-full bg-emerald-500 w-11/12 rounded-full"></div></div></div>
+                      </div>
+                      <div className="flex-1 h-24 bg-slate-900 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
+                        <div className="text-slate-500"><Truck size={16} /></div>
+                        <div><div className="text-xl font-bold text-white">1,402</div><div className="text-xs text-emerald-400">Active Fleet</div></div>
+                      </div>
+                      <div className="flex-1 h-24 bg-slate-900 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
+                        <div className="text-slate-500"><Clock size={16} /></div>
+                        <div><div className="text-xl font-bold text-white">4.2m</div><div className="text-xs text-amber-400">Avg. Delay</div></div>
+                      </div>
                     </div>
-                    <div className="h-64 bg-slate-50 rounded-xl border border-slate-100"></div>
+                    <div className="h-64 bg-slate-900 rounded-xl border border-slate-800 relative overflow-hidden p-4">
+                      <svg className="absolute bottom-0 left-0 w-full h-48" preserveAspectRatio="none" viewBox="0 0 100 100">
+                        <path d="M0,100 Q10,80 20,90 T40,60 T60,70 T80,30 T100,40 L100,100 L0,100 Z" fill="rgba(37,99,235,0.2)" />
+                        <path d="M0,100 Q10,80 20,90 T40,60 T60,70 T80,30 T100,40" fill="none" stroke="#3b82f6" strokeWidth="2" />
+                      </svg>
+                      <div className="text-sm font-semibold text-slate-400 relative z-10">Revenue Analytics</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -241,7 +241,6 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Customer Stats */}
       <section id="analytics" className="py-24 bg-slate-950 text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10 text-center">
@@ -265,39 +264,77 @@ export function Landing() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="bg-blue-600 rounded-[3rem] p-12 md:p-20 text-center text-white relative overflow-hidden shadow-2xl shadow-blue-600/20">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
-            
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 relative z-10 tracking-tight">Ready to transform your fleet?</h2>
-            <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto relative z-10">
-              Join hundreds of modern logistics companies using TransitOps to outmaneuver the competition. Setup takes less than a day.
+      <section id="customers" className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 tracking-tight">Trusted by industry leaders</h2>
+            <p className="text-lg text-slate-600">
+              See how modern logistics companies are transforming their operations and saving millions with TransitOPS.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
-              <Link to="/app" className="px-8 py-4 bg-white text-blue-600 rounded-full font-bold hover:bg-slate-50 transition-colors shadow-lg">
-                Get Started for Free
-              </Link>
-              <button className="px-8 py-4 bg-blue-700 text-white border border-blue-500 rounded-full font-bold hover:bg-blue-800 transition-colors">
-                Talk to Sales
-              </button>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm relative hover:shadow-md transition-shadow">
+              <div className="text-blue-600 font-serif text-6xl absolute top-4 left-6 opacity-20">"</div>
+              <p className="text-slate-700 font-medium mb-6 relative z-10 pt-4 text-sm leading-relaxed">
+                "TransitOPS completely changed how we dispatch. We reduced idle times by 30% in the first month and our drivers love the new routing engine."
+              </p>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-blue-700 font-bold">
+                  YP
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 text-sm">Yuval Patel</div>
+                  <div className="text-xs text-slate-500">VP of Operations</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm relative hover:shadow-md transition-shadow">
+              <div className="text-blue-600 font-serif text-6xl absolute top-4 left-6 opacity-20">"</div>
+              <p className="text-slate-700 font-medium mb-6 relative z-10 pt-4 text-sm leading-relaxed">
+                "The real-time telemetry and predictive maintenance alerts have saved us from countless breakdowns. It paid for itself in week two."
+              </p>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center text-orange-700 font-bold">
+                  MY
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 text-sm">Mayank Yadav</div>
+                  <div className="text-xs text-slate-500">Fleet Manager</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm relative hover:shadow-md transition-shadow">
+              <div className="text-blue-600 font-serif text-6xl absolute top-4 left-6 opacity-20">"</div>
+              <p className="text-slate-700 font-medium mb-6 relative z-10 pt-4 text-sm leading-relaxed">
+                "Our customers used to call us 10 times a day asking where their freight was. Now we just send them a TransitOPS tracking link."
+              </p>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center text-emerald-700 font-bold">
+                  NJ
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 text-sm">Nilesh Jadon</div>
+                  <div className="text-xs text-slate-500">Logistics Director</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
+
       <footer className="bg-slate-950 pt-20 pb-10 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-16">
             <div className="col-span-2 lg:col-span-2">
-              <div className="flex items-center gap-2 text-white mb-6">
-                <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                  <Truck size={18} className="text-white" />
+              <div className="flex items-center gap-3 text-white mb-6">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-xl shadow-blue-900/20 border border-white/10 relative overflow-hidden group">
+                  <Map className="text-white absolute -right-2 -bottom-2 opacity-20" size={24} />
+                  <Truck size={22} className="text-white relative z-10 drop-shadow-md" />
                 </div>
-                <span className="font-semibold text-xl tracking-tight">TransitOps</span>
+                <span className="font-extrabold text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">TransitOPS</span>
               </div>
               <p className="text-slate-400 mb-6 max-w-sm">
                 The modern operating system for transport, logistics, and fleet operations.

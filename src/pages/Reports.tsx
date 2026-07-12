@@ -28,7 +28,6 @@ export function Reports() {
   
   const maxRevenue = Math.max(...revenueVsCost.map(d => d.revenue));
 
-  // Dummy heatmap data (days x hours)
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const hours = ['6a', '9a', '12p', '3p', '6p', '9p'];
   
@@ -37,7 +36,6 @@ export function Reports() {
   return (
     <div className="space-y-8 pb-12">
       
-      {/* Header & Global Filters */}
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Analytics & Reports</h1>
@@ -45,7 +43,6 @@ export function Reports() {
         </div>
         
         <div className="flex flex-wrap items-center gap-3">
-          {/* Filters */}
           <div className="flex bg-white border border-slate-200 rounded-xl shadow-sm p-1">
             <button className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors">
               <Calendar size={16} /> Last 12 Months
@@ -60,7 +57,6 @@ export function Reports() {
             </button>
           </div>
           
-          {/* Export Actions */}
           <button className="btn-outline px-4 py-2.5">
             <FileText size={18} /> Export CSV
           </button>
@@ -70,10 +66,8 @@ export function Reports() {
         </div>
       </div>
 
-      {/* Executive KPI Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         
-        {/* Total Revenue */}
         <div className="card p-6 relative group">
           <div className="absolute -right-4 -top-4 opacity-5 group-hover:scale-110 transition-transform text-blue-600">
             <DollarSign size={120} />
@@ -90,7 +84,6 @@ export function Reports() {
           </div>
         </div>
 
-        {/* Net Margin */}
         <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-6 border border-slate-700 shadow-xl shadow-slate-900/20 relative overflow-hidden group">
           <div className="absolute -right-4 -top-4 opacity-10 group-hover:scale-110 transition-transform text-white">
             <PieChart size={120} />
@@ -107,7 +100,6 @@ export function Reports() {
           </div>
         </div>
 
-        {/* Fleet Utilization */}
         <div className="card p-6 relative group">
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-2">
@@ -121,7 +113,6 @@ export function Reports() {
           </div>
         </div>
 
-        {/* Cost Per Mile */}
         <div className="card p-6 relative group">
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-2">
@@ -137,10 +128,8 @@ export function Reports() {
 
       </div>
 
-      {/* Main Charts Area */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
-        {/* Revenue vs Operational Cost (Line/Area Chart) */}
         <div className="lg:col-span-2 card p-6 flex flex-col">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -154,14 +143,12 @@ export function Reports() {
           </div>
           
           <div className="flex-1 relative min-h-[250px] flex items-end justify-between px-4 pb-6 border-b border-slate-100">
-            {/* Y-Axis lines (background) */}
             <div className="absolute inset-0 flex flex-col justify-between pb-6 pointer-events-none">
               {[1, 2, 3, 4].map(i => (
                 <div key={i} className="w-full border-t border-slate-100 border-dashed"></div>
               ))}
             </div>
 
-            {/* Custom SVG Line Chart */}
             <svg className="absolute inset-0 w-full h-[calc(100%-24px)] overflow-visible" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
@@ -170,7 +157,6 @@ export function Reports() {
                 </linearGradient>
               </defs>
               
-              {/* Build paths programmatically */}
               {(() => {
                 const w = 100 / (revenueVsCost.length - 1);
                 const getCoords = (data: any[], key: string) => {
@@ -192,7 +178,6 @@ export function Reports() {
                     <path d={revPath} fill="none" stroke="#3b82f6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                     <path d={costPath} fill="none" stroke="#1e293b" strokeWidth="3" strokeDasharray="6,6" strokeLinecap="round" strokeLinejoin="round" />
                     
-                    {/* Data Points */}
                     {revenueVsCost.map((d, i) => (
                       <g key={i}>
                         <circle cx={`${i * w}%`} cy={`${100 - (d.revenue/maxRevenue)*100}%`} r="4" fill="#ffffff" stroke="#3b82f6" strokeWidth="2" />
@@ -209,23 +194,19 @@ export function Reports() {
           </div>
         </div>
 
-        {/* Fleet Utilization Heatmap */}
         <div className="card p-6">
           <h2 className="text-lg font-bold text-slate-900 mb-1">Fleet Utilization Heatmap</h2>
           <p className="text-xs text-slate-500 font-medium mb-6">Active vehicles by hour & day</p>
           
           <div className="flex">
-            {/* Y-axis Labels */}
             <div className="flex flex-col justify-between text-[10px] font-bold text-slate-400 uppercase pr-3 py-1">
               {days.map(d => <div key={d} className="h-6 flex items-center">{d}</div>)}
             </div>
             
-            {/* Heatmap Grid */}
             <div className="flex-1 flex flex-col gap-1">
               {days.map((day, i) => (
                 <div key={day} className="flex gap-1 h-6">
                   {hours.map((hour, j) => {
-                    // Generate stable but somewhat random looking intensity based on indices
                     const intensity = ((i * 13 + j * 7) % 100);
                     let colorClass = "bg-blue-50";
                     if (intensity > 80) colorClass = "bg-blue-600";
@@ -240,7 +221,6 @@ export function Reports() {
               ))}
             </div>
           </div>
-          {/* X-axis Labels */}
           <div className="flex ml-7 mt-2 gap-1 text-[10px] font-bold text-slate-400">
             {hours.map(h => <div key={h} className="flex-1 text-center">{h}</div>)}
           </div>
@@ -251,7 +231,6 @@ export function Reports() {
                <div className="w-24 h-24 relative shrink-0">
                  <svg viewBox="0 0 100 100" className="w-full h-full transform -rotate-90">
                     <circle cx="50" cy="50" r="40" stroke="#f1f5f9" strokeWidth="16" fill="transparent" />
-                    {/* Simplified manual donut slices for illustration */}
                     <circle cx="50" cy="50" r="40" stroke="#3b82f6" strokeWidth="16" fill="transparent" strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - 0.65)} />
                     <circle cx="50" cy="50" r="40" stroke="#10b981" strokeWidth="16" fill="transparent" strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - 0.20)} transform="rotate(234 50 50)" />
                  </svg>
@@ -273,10 +252,8 @@ export function Reports() {
         </div>
       </div>
 
-      {/* Bottom Data Sections */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
-        {/* Vehicle ROI Leaderboard */}
         <div className="card">
           <div className="p-6 border-b border-slate-100 flex items-center justify-between">
             <div>
@@ -309,7 +286,6 @@ export function Reports() {
           </div>
         </div>
 
-        {/* Driver Performance Matrix */}
         <div className="card">
            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
             <div>

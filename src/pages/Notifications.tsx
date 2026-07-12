@@ -54,7 +54,6 @@ export function Notifications() {
   return (
     <div className="space-y-8 pb-12">
       
-      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
@@ -83,7 +82,6 @@ export function Notifications() {
         </div>
       </div>
 
-      {/* Filters */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 hide-scrollbar relative z-10">
         {['all', 'critical', 'warning', 'info', 'success'].map((f) => (
           <button
@@ -106,11 +104,9 @@ export function Notifications() {
         </div>
       </div>
 
-      {/* Glassmorphism Background Decoration */}
       <div className="fixed top-1/4 right-0 w-[500px] h-[500px] bg-blue-400/20 rounded-full blur-[120px] pointer-events-none -z-10"></div>
       <div className="fixed bottom-0 left-1/4 w-[600px] h-[400px] bg-purple-400/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
 
-      {/* Notifications Grid/List */}
       <div className="grid grid-cols-1 gap-4 relative z-10">
         {filteredData.length > 0 ? filteredData.map(notification => (
           <div 
@@ -120,14 +116,12 @@ export function Notifications() {
               !notification.read ? "shadow-blue-900/5" : "opacity-75"
             )}
           >
-            {/* Unread Indicator */}
             {!notification.read && (
               <div className="absolute top-6 left-0 w-1.5 h-12 bg-blue-500 rounded-r-md"></div>
             )}
             
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
               
-              {/* Icon */}
               <div className={cn(
                 "w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border shadow-inner backdrop-blur-md",
                 getPriorityColors(notification.priority)
@@ -135,7 +129,6 @@ export function Notifications() {
                 {getPriorityIcon(notification.priority, notification.type)}
               </div>
 
-              {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
                   <h3 className={cn("text-lg font-bold truncate", !notification.read ? "text-slate-900" : "text-slate-700")}>
@@ -149,7 +142,6 @@ export function Notifications() {
                   {notification.description}
                 </p>
                 
-                {/* Actions */}
                 <div className="flex items-center gap-3 mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button className="btn-primary bg-slate-900 hover:bg-slate-800 shadow-slate-900/20 px-4 py-2 text-xs">
                     View Details
@@ -160,7 +152,6 @@ export function Notifications() {
                 </div>
               </div>
 
-              {/* Options */}
               <button className="absolute top-6 right-6 text-slate-400 hover:text-slate-600 p-1 bg-white/50 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
                 <X size={16} />
               </button>

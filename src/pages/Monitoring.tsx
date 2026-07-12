@@ -41,16 +41,13 @@ export function Monitoring() {
   return (
     <div className="relative w-full h-[calc(100vh-4rem)] bg-slate-950 overflow-hidden font-sans">
       
-      {/* Map Background */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-60 mix-blend-screen"
         style={{ backgroundImage: 'url(/images/dark_map.png)' }}
       />
 
-      {/* Grid Overlay for High-Tech Feel */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] opacity-20 pointer-events-none" />
 
-      {/* SVG Routes & Paths */}
       <svg className="absolute inset-0 w-full h-full z-10 pointer-events-none">
         <path 
           d="M 30% 40% Q 45% 30% 60% 35%" 
@@ -78,7 +75,6 @@ export function Monitoring() {
         }
       `}</style>
 
-      {/* Live Map Markers */}
       <div className="absolute inset-0 z-20 pointer-events-none">
         {TRUCKS.map((truck) => (
           <div 
@@ -86,21 +82,18 @@ export function Monitoring() {
             className="absolute -translate-x-1/2 -translate-y-1/2 group pointer-events-auto cursor-pointer"
             style={{ left: `${truck.x}%`, top: `${truck.y}%` }}
           >
-            {/* Ping animation */}
             <div className={cn(
               "absolute inset-0 rounded-full animate-ping opacity-75",
               truck.status === 'moving' ? 'bg-sky-400' :
               truck.status === 'warning' ? 'bg-amber-400' : 'bg-slate-400'
             )} style={{ animationDuration: '3s' }} />
             
-            {/* Inner Dot */}
             <div className={cn(
               "relative w-4 h-4 rounded-full border-2 border-slate-900 shadow-[0_0_15px_rgba(56,189,248,0.5)]",
               truck.status === 'moving' ? 'bg-sky-400' :
               truck.status === 'warning' ? 'bg-amber-400' : 'bg-slate-400'
             )} />
 
-            {/* Hover Tooltip */}
             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 bg-slate-900/90 backdrop-blur-md border border-slate-700/50 rounded-xl p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-white">TRUCK {truck.id}</span>
@@ -124,10 +117,8 @@ export function Monitoring() {
         ))}
       </div>
 
-      {/* LEFT PANEL - Fleet Health & Weather */}
       <div className="absolute top-6 left-6 bottom-6 w-80 flex flex-col gap-6 z-30 pointer-events-none">
         
-        {/* Main Status Card */}
         <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-6 shadow-2xl pointer-events-auto">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
@@ -166,7 +157,6 @@ export function Monitoring() {
           </div>
         </div>
 
-        {/* Weather Overlay */}
         <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-6 shadow-2xl pointer-events-auto">
            <h3 className="text-sm font-bold text-slate-300 mb-4 uppercase tracking-wider">Regional Weather</h3>
            <div className="flex items-center justify-between">
@@ -191,7 +181,6 @@ export function Monitoring() {
         </div>
       </div>
 
-      {/* RIGHT PANEL - Live Feed */}
       <div className="absolute top-6 right-6 bottom-6 w-96 flex flex-col z-30 pointer-events-none">
         <div className="flex-1 bg-slate-900/60 backdrop-blur-xl border border-slate-700/50 rounded-3xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto">
           <div className="p-6 border-b border-slate-700/50 bg-slate-800/30">
@@ -231,7 +220,6 @@ export function Monitoring() {
         </div>
       </div>
 
-      {/* BOTTOM OVERLAY - Emergency / Global Stats */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
         <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 rounded-full px-8 py-3 shadow-2xl flex items-center gap-8 pointer-events-auto">
            <div className="flex items-center gap-3">
@@ -250,5 +238,4 @@ export function Monitoring() {
   );
 }
 
-// Ensure User is imported for the tooltip
 import { User } from 'lucide-react';

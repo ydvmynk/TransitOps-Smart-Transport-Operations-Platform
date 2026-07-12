@@ -26,29 +26,25 @@ export function Trips() {
   const [isDispatchModalOpen, setIsDispatchModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Stats
   const activeTrips = recentTrips.filter(t => t.status === 'In Transit').length;
   const completedToday = recentTrips.filter(t => t.status === 'Completed').length;
-  const delayedTrips = 1; // mock
+  const delayedTrips = 1; 
   const totalDistance = "4,250 mi";
 
   const timelineSteps = ['Draft', 'Assigned', 'Dispatched', 'In Transit', 'Completed'];
 
   return (
     <div className="relative h-[calc(100vh-4rem)] -m-6 md:-m-8 overflow-hidden bg-[#e5e9f0]">
-      {/* Background Map Container */}
       <div className="absolute inset-0 z-0 bg-[#e2e8f0]">
         <div className="w-full h-full relative overflow-hidden opacity-60" style={{
           backgroundImage: 'url(/map-bg.png)',
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}>
-          {/* Subtle grid overlay to maintain the technical SaaS look */}
           <div className="absolute inset-0 mix-blend-overlay opacity-30" style={{
             backgroundImage: 'radial-gradient(#64748b 1px, transparent 1px)',
             backgroundSize: '40px 40px'
           }}></div>
-          {/* SVG Map Lines & Pins */}
           <svg className="absolute inset-0 w-full h-full" style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}>
             {recentTrips.map(trip => {
               if (!trip.coordinates) return null;
@@ -56,7 +52,6 @@ export function Trips() {
               const isSelected = selectedTrip?.id === trip.id;
               return (
                 <g key={trip.id} onClick={() => setSelectedTrip(trip)} className="cursor-pointer transition-all">
-                  {/* Route Line */}
                   <line 
                     x1={`${trip.coordinates.start.x}%`} 
                     y1={`${trip.coordinates.start.y}%`} 
@@ -67,12 +62,9 @@ export function Trips() {
                     strokeDasharray={isActive ? "none" : "8 8"}
                     className={isActive ? "animate-pulse" : ""}
                   />
-                  {/* Start Point */}
                   <circle cx={`${trip.coordinates.start.x}%`} cy={`${trip.coordinates.start.y}%`} r="6" fill="#fff" stroke={isSelected ? "#3b82f6" : "#64748b"} strokeWidth="3" />
-                  {/* End Point */}
                   <circle cx={`${trip.coordinates.end.x}%`} cy={`${trip.coordinates.end.y}%`} r="6" fill={isSelected ? "#3b82f6" : "#fff"} stroke={isSelected ? "#fff" : "#64748b"} strokeWidth="3" />
                   
-                  {/* Current Location (if Active) */}
                   {isActive && (
                     <g transform={`translate(calc(${trip.coordinates.current.x}% - 12px), calc(${trip.coordinates.current.y}% - 12px))`}>
                       <circle cx="12" cy="12" r="16" fill="#3b82f6" className="animate-ping opacity-20" />
@@ -88,7 +80,6 @@ export function Trips() {
         </div>
       </div>
 
-      {/* Floating Header Stats */}
       <div className="absolute top-6 left-6 right-6 z-10 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between pointer-events-none">
         <div className="flex items-center gap-4 pointer-events-auto overflow-x-auto max-w-full pb-2 md:pb-0 hide-scrollbar">
           <div className="bg-white/80 backdrop-blur-xl border border-white/40 shadow-lg rounded-2xl p-4 flex items-center gap-4 min-w-[160px]">
@@ -130,13 +121,10 @@ export function Trips() {
         </button>
       </div>
 
-      {/* Floating Panels Container */}
       <div className="absolute top-32 bottom-6 left-6 right-6 z-10 flex gap-6 pointer-events-none">
         
-        {/* Left Side: Trip List & Details */}
         <div className="w-full md:w-[400px] flex flex-col gap-6 pointer-events-auto overflow-y-auto pb-6" style={{ scrollbarWidth: 'none' }}>
           
-          {/* Selected Trip Details */}
           {selectedTrip && (
             <div className="bg-white/90 backdrop-blur-2xl border border-white/50 shadow-2xl rounded-3xl p-6 animate-in fade-in slide-in-from-left-4 duration-500 shrink-0">
               <div className="flex items-center justify-between mb-4">
@@ -169,7 +157,6 @@ export function Trips() {
                 </div>
               </div>
 
-              {/* Assignment Panel */}
               <div className="grid grid-cols-2 gap-3 mb-6">
                 <div className="bg-slate-50 rounded-2xl p-3 border border-slate-100">
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Driver</div>
@@ -203,7 +190,6 @@ export function Trips() {
                 </div>
               </div>
 
-              {/* Timeline */}
               <div>
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">Trip Progress</div>
                 <div className="flex justify-between relative">
@@ -231,7 +217,6 @@ export function Trips() {
             </div>
           )}
 
-          {/* Recent Trips List */}
           <div className="bg-white/90 backdrop-blur-2xl border border-white/50 shadow-2xl rounded-3xl flex flex-col shrink-0">
             <div className="p-4 border-b border-slate-100/50 bg-white/50 rounded-t-3xl">
               <h3 className="font-bold text-slate-900">Recent Dispatches</h3>
@@ -266,9 +251,7 @@ export function Trips() {
           </div>
         </div>
 
-        {/* Right Side: Weather & Tools */}
         <div className="hidden lg:flex flex-col gap-6 w-[320px] ml-auto pointer-events-auto">
-          {/* Weather Widget */}
           <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl border border-slate-700 shadow-2xl p-6 text-white relative overflow-hidden shrink-0">
             <div className="absolute -top-6 -right-6 opacity-20">
               <CloudSun size={120} />
@@ -294,7 +277,6 @@ export function Trips() {
 
       </div>
 
-      {/* Dispatch Modal */}
       {isDispatchModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-md" onClick={() => setIsDispatchModalOpen(false)}></div>

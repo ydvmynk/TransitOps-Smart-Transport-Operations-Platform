@@ -136,10 +136,10 @@ export const vehicleDiagnostics = [
     id: 'V-001',
     overallHealth: 92,
     oilLife: 78,
-    tireTread: { frontLeft: 8, frontRight: 8, rearLeft: 7, rearRight: 7 }, // in /32 inch
-    brakePad: 65, // percentage
+    tireTread: { frontLeft: 8, frontRight: 8, rearLeft: 7, rearRight: 7 }, 
+    brakePad: 65, 
     batteryVoltage: 13.8,
-    engineTemp: 195, // Fahrenheit
+    engineTemp: 195, 
     lastServiced: '2026-06-15'
   },
   {
@@ -147,9 +147,9 @@ export const vehicleDiagnostics = [
     overallHealth: 45,
     oilLife: 12,
     tireTread: { frontLeft: 4, frontRight: 4, rearLeft: 5, rearRight: 5 },
-    brakePad: 15, // critical
-    batteryVoltage: 11.2, // warning
-    engineTemp: 220, // high
+    brakePad: 15, 
+    batteryVoltage: 11.2, 
+    engineTemp: 220, 
     lastServiced: '2025-11-20'
   }
 ];

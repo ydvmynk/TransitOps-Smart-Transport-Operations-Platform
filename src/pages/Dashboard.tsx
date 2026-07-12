@@ -65,7 +65,6 @@ function MetricCard({ title, value, icon: Icon, trend, trendValue, colorClass }:
 export function Dashboard() {
   return (
     <div className="space-y-8 pb-12">
-      {/* Top Header */}
       <div className="flex items-end justify-between">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Fleet Overview</h1>
@@ -83,7 +82,6 @@ export function Dashboard() {
         </div>
       </div>
 
-      {/* Top KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MetricCard 
           title="Active Vehicles" 
@@ -119,10 +117,8 @@ export function Dashboard() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         
-        {/* Main Content: Left Column (Map & Charts) */}
         <div className="xl:col-span-2 space-y-6">
           
-          {/* Live Fleet Map Placeholder */}
           <div className="card p-6 relative">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-slate-900">Live Fleet Map</h2>
@@ -133,15 +129,12 @@ export function Dashboard() {
             </div>
             
             <div className="h-[400px] w-full bg-[#E2E8F0]/40 rounded-2xl relative overflow-hidden flex items-center justify-center">
-              {/* Fake Map Grid Background */}
               <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#94A3B8 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
               
-              {/* Map UI Details */}
               <div className="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none">
                 <div className="text-slate-400 font-medium text-sm">North America</div>
               </div>
               
-              {/* Simulated Vehicles */}
               <div className="absolute top-[30%] left-[40%] animate-bounce">
                 <div className="relative group cursor-pointer pointer-events-auto">
                   <MapPin className="text-blue-600 fill-blue-100 drop-shadow-md" size={32} />
@@ -169,7 +162,6 @@ export function Dashboard() {
                 </div>
               </div>
 
-              {/* Map Controls */}
               <div className="absolute bottom-4 right-4 flex flex-col gap-2 pointer-events-auto">
                 <button className="bg-white p-2 rounded-xl shadow-md text-slate-700 hover:text-blue-600 transition-colors"><span className="text-lg font-bold leading-none">+</span></button>
                 <button className="bg-white p-2 rounded-xl shadow-md text-slate-700 hover:text-blue-600 transition-colors"><span className="text-lg font-bold leading-none">-</span></button>
@@ -178,7 +170,6 @@ export function Dashboard() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Utilization Chart */}
             <div className="card p-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
@@ -204,7 +195,6 @@ export function Dashboard() {
               </div>
             </div>
 
-            {/* Fuel Analytics */}
             <div className="card p-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
@@ -226,7 +216,6 @@ export function Dashboard() {
             </div>
           </div>
 
-          {/* Recent Trips */}
           <div className="card">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900">Recent Trips</h2>
@@ -287,10 +276,8 @@ export function Dashboard() {
 
         </div>
 
-        {/* Side Column (Alerts, Weather, Timeline) */}
         <div className="space-y-6">
           
-          {/* Weather Widget */}
           <div className="bg-gradient-to-br from-blue-900 to-indigo-900 rounded-[20px] border border-blue-800 shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-8 text-white relative overflow-hidden hover:-translate-y-0.5 transition-transform duration-300">
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <CloudSun size={120} />
@@ -313,7 +300,6 @@ export function Dashboard() {
             </div>
           </div>
 
-          {/* Live Alerts */}
           <div className="card p-8">
             <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <AlertTriangle size={20} className="text-amber-500" />
@@ -333,7 +319,6 @@ export function Dashboard() {
             </div>
           </div>
 
-          {/* Maintenance Reminders */}
           <div className="card p-8">
             <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <Wrench size={20} className="text-slate-600" />
@@ -362,7 +347,6 @@ export function Dashboard() {
             </div>
           </div>
 
-          {/* Activity Timeline */}
           <div className="card p-8">
             <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <Clock size={20} className="text-slate-600" />
